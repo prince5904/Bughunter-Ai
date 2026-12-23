@@ -1,0 +1,32 @@
+services:
+  - type: worker
+    name: bughunter-scanner-worker
+    runtime: docker
+    dockerfilePath: ./Dockerfile.worker
+    dockerCommand: npm run worker:scanner
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: SCAN_MAX_PAGES
+        value: "25"
+      - key: SCAN_MAX_DEPTH
+        value: "3"
+
+  - type: worker
+    name: bughunter-verification-worker
+    runtime: docker
+    dockerfilePath: ./Dockerfile.worker
+    dockerCommand: npm run worker:verification
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
